@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Side Reader Translate</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <link rel="stylesheet" href="sidepanel.css" />
+</head>
+<body>
+  <header class="top">
+    <div class="langs">
+      <select id="from" title="Source language"></select>
+      <button id="swap" class="icon" title="Swap languages">⇄</button>
+      <select id="to" title="Translate to"></select>
+    </div>
+    <button id="settingsBtn" class="icon" title="Settings">⚙</button>
+  </header>
+
+  <section id="settings" class="settings hidden">
+    <label>Engine
+      <select id="engine">
+        <option value="auto">Auto (on-device if available → Google → MyMemory)</option>
+        <option value="google">Google Translate (free web endpoint)</option>
+        <option value="mymemory">MyMemory (free, small daily limit)</option>
+        <option value="ondevice">On-device (Chrome built-in, if supported)</option>
+      </select>
+    </label>
+    <label>Theme
+      <select id="theme"><option value="auto">Auto</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+    <label>Default highlight color
+      <select id="hlColor">
+        <option value="yellow">Yellow</option><option value="green">Green</option><option value="blue">Blue</option>
+        <option value="pink">Pink</option><option value="orange">Orange</option>
+      </select>
+    </label>
+    <label class="check"><input type="checkbox" id="selToolbar" /> Show toolbar when selecting text on pages</label>
+    <p class="muted small" id="engineInfo"></p>
+    <p class="muted small">Shortcuts: <kbd>Alt+T</kbd> open panel · <kbd>Alt+Y</kbd> translate selection · <kbd>Alt+H</kbd> highlight selection. Change them at <code>brave://extensions/shortcuts</code>.</p>
+  </section>
+
+  <nav class="tabs">
+    <button data-tab="page" class="active">📄 Page</button>
+    <button data-tab="highlights">⭐ Highlights <span id="hlCount" class="badge"></span></button>
+    <button data-tab="text">✍ Text</button>
+  </nav>
+
+  <!-- PAGE TAB -->
+  <main id="tab-page" class="tab">
+    <div class="pageinfo">
+      <div id="pageTitle" class="title">Loading…</div>
+      <div id="pageMeta" class="muted small"></div>
+    </div>
+    <div class="toolbar">
+      <button id="toggleOrig" class="chip" title="Show original text above each translation">Original</button>
+      <button id="toggleFollow" class="chip" title="Follow the page as you scroll">Follow scroll</button>
+      <button id="toggleHover" class="chip" title="Hover a paragraph on the page to see its translation, or hover a translation here to see its original on the page">Hover</button>
+      <button id="toggleScope" class="chip" title="Only the main article, or everything on the page">Main content</button>
+      <span class="spacer"></span>
+      <button id="fontDown" class="icon" title="Smaller text">A−</button>
+      <button id="fontUp" class="icon" title="Bigger text">A+</button>
+      <button id="exportBtn" class="icon" title="Export bilingual text (.txt / .md)">⤓</button>
+      <button id="reloadBtn" class="icon" title="Re-read the page">↻</button>
+    </div>
+    <div class="searchbar">
+      <input id="findInput" type="search" placeholder="Search in translation… (Ctrl+F)" />
+      <select id="findScope" title="Where to search">
+        <option value="t">Translation</option>
+        <option value="o">Original</option>
+        <option value="both">Both</option>
+      </select>
+      <span id="findCount" class="findcount muted small"></span>
+      <button id="findPrev" class="icon" title="Previous match (Shift+Enter)">▲</button>
+      <button id="findNext" class="icon" title="Next match (Enter)">▼</button>
+      <button id="findFilter" class="chip" title="Show only paragraphs that match">Only matches</button>
+    </div>
+    <div id="findStatus" class="findstatus muted small hidden"></div>
+    <div id="progress" class="progress hidden"><div></div></div>
+    <div id="notice" class="notice hidden"></div>
+    <div id="paras" class="paras"></div>
+  </main>
+
+  <!-- HIGHLIGHTS TAB -->
+  <main id="tab-highlights" class="tab hidden">
+    <div class="toolbar">
+      <input id="hlSearch" type="search" placeholder="Search highlights & notes…" />
+      <button id="openLibrary" class="chip" title="All highlights from every page">Library ↗</button>
+    </div>
+    <div id="hlList" class="hllist"></div>
+  </main>
+
+  <!-- TEXT TAB -->
+  <main id="tab-text" class="tab hidden">
+    <textarea id="srcText" placeholder="Paste or type any text to translate…"></textarea>
+    <div class="toolbar">
+      <button id="translateText" class="primary">Translate</button>
+      <button id="speakSrc" class="icon" title="Read original aloud">🔊</button>
+      <span class="spacer"></span>
+      <span id="textMeta" class="muted small"></span>
+    </div>
+    <div id="textOut" class="textout"></div>
+    <div id="textDict" class="dict"></div>
+    <div class="toolbar">
+      <button id="speakOut" class="icon" title="Read translation aloud">🔊</button>
+      <button id="copyOut" class="icon" title="Copy translation">📋</button>
+    </div>
+  </main>
+
+  <script type="module" src="sidepanel.js"></script>
+</body>
+</html>
