@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Side Reader — PDF</title>
+  <link rel="stylesheet" href="../vendor/pdfjs/pdf_viewer.css" />
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <link rel="stylesheet" href="../content/content.css" />
+  <link rel="stylesheet" href="viewer.css" />
+</head>
+<body>
+  <header class="bar">
+    <button id="openFile" class="icon" title="Open a PDF from your computer">📂</button>
+    <input id="fileInput" type="file" accept="application/pdf,.pdf" hidden />
+    <div id="docTitle" class="doctitle">No document</div>
+    <div class="spacer"></div>
+    <div class="pager">
+      <button id="prev" class="icon" title="Previous page">‹</button>
+      <input id="pageNum" type="text" value="1" />
+      <span class="muted">/ <span id="pageCount">0</span></span>
+      <button id="next" class="icon" title="Next page">›</button>
+    </div>
+    <div class="zoom">
+      <button id="zoomOut" class="icon" title="Zoom out">−</button>
+      <button id="zoomFit" class="chip" title="Fit width"><span id="zoomVal">100%</span></button>
+      <button id="zoomIn" class="icon" title="Zoom in">+</button>
+    </div>
+    <button id="panelBtn" class="chip" title="Open the translation side panel (Alt+T)">🌐 Translate</button>
+    <a id="download" class="icon" title="Open original" target="_blank">↗</a>
+  </header>
+  <div id="viewerContainer">
+    <div id="drop" class="drop hidden">
+      <div>
+        <div class="big">📄</div>
+        <p><b>Drop a PDF here</b> or <button id="pick" class="primary">choose a file</button></p>
+        <p class="muted small">Your highlights are saved per document and come back when you reopen it.</p>
+      </div>
+    </div>
+    <div id="error" class="error hidden"></div>
+    <div id="pages"></div>
+  </div>
+  <script src="../content/content.js"></script>
+  <script type="module" src="viewer.js"></script>
+</body>
+</html>
