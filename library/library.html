@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>My Highlights — Side Reader Translate</title>
+  <link rel="stylesheet" href="../lib/theme.css" />
+  <link rel="stylesheet" href="library.css" />
+</head>
+<body>
+  <header>
+    <h1>⭐ My Highlights</h1>
+    <div class="stats muted" id="stats"></div>
+    <div class="spacer"></div>
+    <button id="openPdf" class="chip">📂 Open a PDF</button>
+    <button id="exportMd" class="chip">Export Markdown</button>
+    <button id="exportJson" class="chip">Backup (JSON)</button>
+    <button id="importBtn" class="chip">Restore backup</button>
+    <input id="importFile" type="file" accept="application/json" hidden />
+  </header>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search text, translations, notes, page titles…" autofocus />
+    <div class="colors" id="colorFilter"></div>
+    <select id="sort">
+      <option value="recent">Recently updated</option>
+      <option value="title">Title A→Z</option>
+      <option value="count">Most highlights</option>
+    </select>
+  </div>
+  <main id="list"></main>
+  <script type="module" src="library.js"></script>
+</body>
+</html>
