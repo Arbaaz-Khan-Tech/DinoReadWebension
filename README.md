@@ -1,7 +1,11 @@
 # Side Reader Translate
 
-Read any web page or PDF side by side with a translation, highlight passages, add notes, and come back to them later.
-It's free and needs no API key. Built for Brave, and works in any Chromium browser (Chrome, Edge, Vivaldi…).
+A free Chromium extension (Manifest V3) that shows any web page or PDF next to its translation, paragraph by paragraph, in a side panel. Select text to translate it in place, highlight passages in five colors, attach notes, and find everything again later in a searchable library.
+
+- **No API key, no account, no tracking.** Highlights and settings stay in your browser.
+- **Web pages and PDFs.** PDFs open in a built-in PDF.js reader with the same translation and highlight tools.
+- **100+ languages**, with source-language auto-detection and English as the default target.
+- Built for Brave. Works in any Chromium browser (Chrome, Edge, Vivaldi…).
 
 ## Install (unpacked)
 
@@ -67,4 +71,3 @@ library/               all highlights, export/import
 ```
 
 Note: scanned PDFs (images without a text layer) have no text to translate. Run them through OCR first.
-# DinoReadWebension
