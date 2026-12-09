@@ -1,0 +1,26 @@
+body { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
+header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 18px 0 10px; }
+h1 { font-size: 22px; margin: 0; }
+.filters { display: flex; gap: 10px; align-items: center; position: sticky; top: 0; background: var(--bg); padding: 10px 0; z-index: 2; border-bottom: 1px solid var(--bd); }
+.filters input { flex: 1; padding: 8px 12px; }
+.colors { display: flex; gap: 4px; }
+.colors button { width: 22px; height: 22px; border-radius: 50%; background: var(--c); border: 2px solid transparent; padding: 0; }
+.colors button.on { border-color: var(--fg); }
+.colors button.all { background: conic-gradient(var(--hl-yellow) 0 20%, var(--hl-green) 0 40%, var(--hl-blue) 0 60%, var(--hl-pink) 0 80%, var(--hl-orange) 0); }
+.group { margin-top: 22px; }
+.group h2 { font-size: 16px; margin: 0 0 2px; display: flex; gap: 8px; align-items: baseline; }
+.group h2 a { color: var(--fg); text-decoration: none; }
+.group h2 a:hover { color: var(--acc); text-decoration: underline; }
+.group .src { font-size: 12px; color: var(--mut); word-break: break-all; display: flex; gap: 8px; align-items: center; }
+.group .src button { font-size: 12px; padding: 0 6px; color: var(--err); }
+.tag { font-size: 11px; border: 1px solid var(--bd); border-radius: 4px; padding: 0 5px; color: var(--mut); font-weight: 400; }
+.items { display: grid; gap: 8px; margin-top: 8px; }
+.hl { border: 1px solid var(--bd); border-left: 5px solid var(--c); border-radius: 10px; padding: 10px 12px; }
+.hl .q { font-size: 15px; white-space: pre-wrap; }
+.hl .tr { color: var(--mut); margin-top: 4px; }
+.hl .note { margin-top: 6px; padding: 6px 8px; background: var(--bg2); border-radius: 8px; font-size: 13px; white-space: pre-wrap; }
+.hl .row { display: flex; gap: 6px; align-items: center; margin-top: 6px; font-size: 12px; color: var(--mut); }
+.hl .row button { padding: 1px 6px; }
+.hl textarea { width: 100%; margin-top: 6px; font-size: 13px; min-height: 50px; }
+.empty { text-align: center; color: var(--mut); padding: 60px 20px; }
+mark.m { background: var(--hl-yellow); color: inherit; border-radius: 2px; }
