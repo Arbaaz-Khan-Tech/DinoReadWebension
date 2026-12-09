@@ -1,0 +1,28 @@
+mark.rt-hl {
+  background: #ffe066;
+  color: inherit;
+  border-radius: 2px;
+  padding: 0;
+  cursor: pointer;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+mark.rt-hl[data-color="yellow"] { background: #ffe066; }
+mark.rt-hl[data-color="green"]  { background: #9be59b; }
+mark.rt-hl[data-color="blue"]   { background: #9fd3ff; }
+mark.rt-hl[data-color="pink"]   { background: #ffb3d1; }
+mark.rt-hl[data-color="orange"] { background: #ffc078; }
+mark.rt-hl[title]:not([title=""]) { border-bottom: 2px dotted rgba(0,0,0,.45); }
+
+/* Inside the PDF text layer the text is transparent; tint the area instead. */
+.textLayer mark.rt-hl { color: transparent; opacity: .5; margin: 0; }
+
+.rt-flash { animation: rt-flash 1.5s ease-out; }
+@keyframes rt-flash {
+  0%, 30% { outline: 3px solid #3b6cf6; outline-offset: 2px; }
+  100% { outline: 3px solid transparent; outline-offset: 2px; }
+}
+
+/* paragraph being hovered (hover mode) or shown from the side panel */
+.rt-hover { outline: 2px solid rgba(59,108,246,.55) !important; outline-offset: 3px; border-radius: 3px;
+  background-color: rgba(59,108,246,.06) !important; transition: background-color .15s; }
